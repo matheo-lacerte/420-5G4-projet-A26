@@ -112,3 +112,19 @@ En jeu, cela signifie qu’il faut une surface détectée du côté vers lequel 
 Quand il n’y a aucune surface dans le sens de la gravité, je tombe dans le vide. Quand j’atteins une surface, au sol ou au plafond, je peux m’y appuyer et inverser la gravité de nouveau. Ça confirme la prédiction de REA sur le rôle de l’appui.
 
 Pour le mod, je pourrai vérifier si un bloc posé sous une passerelle sert lui aussi d’appui et permet une nouvelle inversion.
+
+## Source pivot
+
+Ma source pivot est le guide d’analyse .NET de REA. C’est celui qui relie le mieux ma question à ce que j’ai fait en pratique. Il explique comment identifier une DLL, lire les signatures et le CIL des méthodes, et reconnaître les limites de l’analyse. C’est la démarche que j’ai utilisée pour étudier la pose de blocs et l’appui du joueur. [Guide d’analyse .NET de REA](https://github.com/morluto/rea/blob/main/docs/guides/managed/managed-code-analysis.md)
+
+## Sources primaires retenues pour les notes de cours
+
+- **Guide d’analyse .NET de REA.** Je le retiens pour expliquer la démarche d’inspection et les preuves que l’outil peut fournir à partir d’un fichier compilé. [Guide de REA](https://github.com/morluto/rea/blob/main/docs/guides/managed/managed-code-analysis.md)
+- **Norme ECMA-335.** Je retiens les parties II et III pour vérifier le sens des métadonnées et des instructions CIL citées par l’IA. [Spécification ECMA-335](https://ecma-international.org/publications-and-standards/standards/ecma-335/)
+- **Dépôt original de SkyCraft.** Je le retiens comme exemple de crossover. Son auteur décrit quelles mécaniques restent dans chaque jeu et comment les deux jeux tournent ensemble. [Dépôt de SkyCraft](https://github.com/chasmlol/SkyCraft#skycraft)
+
+## Sources communautaires à suivre
+
+- **Tickets GitHub de REA.** Pour suivre les problèmes signalés et les limites rencontrées par les utilisateurs de l’outil. [Tickets de REA](https://github.com/morluto/rea/issues)
+- **Tickets GitHub de SkyCraft.** Pour suivre les retours sur la compatibilité et les problèmes qui apparaissent quand deux jeux tournent ensemble. [Tickets de SkyCraft](https://github.com/chasmlol/SkyCraft/issues)
+- **Communauté r/ReverseEngineering.** Pour repérer des outils et des retours de pratique à vérifier ensuite auprès de leurs auteurs. [r/ReverseEngineering](https://www.reddit.com/r/ReverseEngineering/)
