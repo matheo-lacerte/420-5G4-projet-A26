@@ -74,6 +74,17 @@ Si Polarité indique qu’Atelier est indisponible, vérifie le terminal d’Ate
 
 **Fichier à utiliser** — `AtelierBlocs_Data/Managed/Assembly-CSharp.dll` du build Linux Mono.
 
+{{% expand title="Procédurier ILSpy — Ouvrir la DLL et lire une méthode" %}}
+
+1. Lance **ILSpy** depuis le menu des applications. Dans **File → Open**, sélectionne `Assembly-CSharp.dll` dans le dossier `AtelierBlocs_Data/Managed` du **build Mono**.
+2. Dans l’arbre à gauche, déplie l’assemblage puis les espaces de noms et les classes. Clique sur une méthode pour afficher son code. Choisis **C#** dans le sélecteur de langage pour lire la version reconstruite.
+3. Pour suivre un appel, sélectionne le nom de la méthode appelée dans le code. Si la navigation ne s’ouvre pas, cherche ce nom dans l’assemblage. Utilise l’outil de recherche d’ILSpy si tu bloques, puis note le terme utilisé.
+4. Une fois une méthode candidate trouvée, passe de **C#** à **IL** dans le sélecteur de langage. Relève un appel ou un branchement et son repère `IL_…`. Reviens ensuite au C# pour vérifier que tu interprètes bien la condition.
+
+Si ILSpy refuse le fichier, vérifie que tu as ouvert la DLL du dossier **Mono**. `GameAssembly.so` est le fichier natif à examiner dans Ghidra.
+
+{{% /expand %}}
+
 #### Tâches à réaliser
 
 1. Ouvre la DLL dans ILSpy avec **File → Open**. Pars de cette question : « Pourquoi puis-je retirer un bloc que j’ai posé, mais pas un bloc du décor ? » Note l’heure de départ et cherche la méthode à partir des classes et des appels affichés. Garde le corrigé et la réponse de REA fermés pendant cette recherche.
@@ -88,6 +99,16 @@ Si Polarité indique qu’Atelier est indisponible, vérifie le terminal d’Ate
 **Objectif** — Répondre à la même question qu’à l’exercice 1 et comparer le travail nécessaire pour trouver une preuve.
 
 **Fichiers à utiliser** — `GameAssembly.so` d’Atelier de blocs, le fichier de symboles associé `GameAssembly.debug` et les relevés REA fournis. Garde les relevés fermés pour la première recherche.
+
+{{% expand title="Procédurier Ghidra — Importer le binaire et suivre un appel" %}}
+
+1. Lance **Ghidra**. Si un projet d’analyse est fourni, ouvre-le avec **File → Open Project**. Sinon, choisis **File → New Project**, puis **Non-Shared Project**, et enregistre-le dans ton dossier de travail.
+2. Dans un nouveau projet, utilise **File → Import File** et choisis `GameAssembly.so` d’Atelier de blocs IL2CPP. Confirme le format **ELF** détecté. Si tu as le fichier `GameAssembly.debug` apparié, place-le à côté du binaire avant l’import et note si les symboles sont visibles après l’analyse.
+3. Double-clique sur le programme importé pour ouvrir **CodeBrowser**. Si Ghidra propose l’analyse automatique, accepte-la. La durée de cette étape se note à part. Si elle dépasse le temps prévu, garde le projet et poursuis l’exercice avec le relevé REA fourni.
+4. Dans **Symbol Tree → Functions**, cherche un nom pertinent. Sélectionne une fonction pour la lire dans **Listing** et **Decompiler**. **Listing** affiche les instructions et leurs adresses. **Decompiler** propose du pseudocode pour aider à suivre les conditions.
+5. Pour savoir d’où vient un appel, utilise les références `XREF` dans **Listing** ou l’option **Show References To** sur la fonction. Si REA donne une adresse par la suite, utilise **Navigation → Go To** pour retrouver l’instruction dans le même binaire. Note ce que tu as réellement retrouvé avant d’ouvrir le corrigé.
+
+{{% /expand %}}
 
 #### Tâches à réaliser
 

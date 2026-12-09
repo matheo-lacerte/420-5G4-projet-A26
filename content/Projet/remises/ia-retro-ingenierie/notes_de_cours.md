@@ -11,6 +11,10 @@ La rétro-ingénierie consiste à partir d’un système existant pour comprendr
 
 SkyCraft a inspiré l’exercice. Ce projet fait coopérer Skyrim et Minecraft. Skyrim affiche son monde, tandis que Minecraft tourne en arrière-plan et fournit entre autres la logique des blocs et du déplacement. Un plugin SKSE et un mod Fabric échangent des données entre les deux processus. Le joueur reste dans la fenêtre de Skyrim. [Dépôt original de SkyCraft](https://github.com/chasmlol/SkyCraft#skycraft)
 
+{{< figure src="../../../../images/meridien/skycraft-retouche.png" alt="Personnage et interface Minecraft dans le décor enneigé de Skyrim" width="520" link="../../../../images/meridien/skycraft-zoom.html" >}}
+
+*SkyCraft en jeu. Capture agrandie et retouchée par IA.* [Capture originale](../../../../images/meridien/skycraft.png)
+
 Le projet Méridien reprend ce principe avec deux petits jeux Unity. *Polarité 3D* fournit le monde, la caméra et la gravité inversée. *Atelier de blocs* gère une grille de construction. Pour comprendre ce qui peut passer d’un jeu à l’autre, on va commencer par regarder ce que Unity produit quand il compile leur code.
 
 ## De C# au jeu compilé
