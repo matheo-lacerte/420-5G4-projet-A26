@@ -475,27 +475,7 @@ L’analyse REA du binaire IL2CPP avait repéré le changement d’état de la g
 
 Les blocs apparaissent magenta et le contrôle local des collisions avec le décor ne vérifie pas tout le volume du bloc. Un redémarrage de Polarité seul ne resynchronise pas ses blocs. Deux lancements de développement ont échoué avec `Exclusion ranges overlap` et `SIGABRT (6)`. Le lancement suivant et l’essai des paquets ont réussi.
 
-## Pourquoi l’analyse manuelle est plus difficile sur IL2CPP
-
-Dans la version Mono, j’ai ouvert la DLL dans ILSpy et trouvé des méthodes aux noms descriptifs comme `CanInvert` et `HasSupport`. Le C# reconstruit montrait directement la condition d’inversion. Dans les builds Linux IL2CPP étudiés, la logique du jeu se trouve sous forme d’instructions machine dans `GameAssembly.so`. Un outil comme Ghidra peut générer du pseudocode à partir de ces instructions. Il faut encore interpréter les fonctions, les appels et les données manipulées.
-
-J’ai aussi brouillé les noms avant la compilation. Le fichier de symboles `GameAssembly.debug` aide à situer une fonction comme `K41_M02`, mais ce nom ne révèle plus son rôle. Au premier essai, le binaire seul donnait peu de repères. REA a reconnu la version 108 des métadonnées sans décoder les tables, et l’analyse automatique avec Ghidra a expiré. L’appariement du fichier de symboles a fourni des adresses à examiner lors du deuxième essai.
-
-[![Ghidra ouvert sur GameAssembly.so, avec l’arbre des fonctions à gauche, les instructions natives au centre et le pseudocode à droite](../../../../images/meridien/ghidra-il2cpp.png)](../../../../images/meridien/ghidra-il2cpp.png)
-
-*Dans cette capture, Ghidra affiche un nom généré à partir de l’adresse, `FUN_0194cb29`, et des paramètres génériques comme `param_1`. Pour déterminer si une fonction intervient dans le gameplay, il faut suivre ses références et interpréter ce qu’elle lit ou modifie. Clique sur l’image pour la voir en pleine résolution.*
-
-### Exemple — Retrouver le code qui libère une case
-
-Dans Mono, le code distingue les cases `placed` et `occupied` par leur nom. Dans le build IL2CPP, les instructions examinées désignent ces ensembles par leur position dans la grille, `+0x18` et `+0x10`. Avec Ghidra et les mêmes symboles que REA, voici ce qu’il faudrait établir manuellement.
-
-| Indice dans le binaire | Raisonnement nécessaire |
-|---|---|
-| Le chemin de placement ajoute la case à `+0x10` et l’ajoute à `+0x18` seulement sous une condition. | Comparer les deux ajouts pour déduire lequel garde toutes les cases occupées et lequel suit les blocs retirables. |
-| Le chemin du clic droit tente d’abord le retrait dans `+0x18`. S’il réussit, un deuxième appel à `0x18a086d` retire la case de `+0x10`. | Suivre le test entre les appels pour comprendre pourquoi un bloc du décor reste en place et pourquoi la case d’un bloc posé redevient libre. |
-| La logique existe dans `K41_M02` et est intégrée directement dans `Update` pour le clic droit. | Examiner le chemin réellement exécuté en jeu. La présence de la méthode isolée ne suffit pas pour conclure que le clic droit l’appelle. |
-
-REA a rassemblé les adresses, les instructions et les appels qui soutiennent cette interprétation. J’ai ensuite vérifié en jeu que le décor reste en place et qu’une case libérée peut être réutilisée. Une personne peut retrouver les mêmes indices dans Ghidra. La difficulté vient du nombre de recoupements nécessaires pour relier le clic, les deux ensembles et le comportement visible. Je n’ai pas chronométré une analyse humaine avec les mêmes fichiers, donc le gain de temps reste à mesurer.
+La comparaison détaillée entre ILSpy et Ghidra, avec la capture et l’exemple du retrait, se trouve dans les [notes de cours](../notes_de_cours/#pourquoi-lanalyse-manuelle-est-plus-difficile-sur-il2cpp).
 
 ## Source pivot
 
